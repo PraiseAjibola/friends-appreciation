@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top left, rgba(255,255,255,0.35), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 2px, transparent 2px, transparent 6px),
+    #F3E9D3;
+}
+
+/* ---- Hero photo slideshow ---- */
+@keyframes heroFade {
+  0%    { opacity: 0; }
+  2%    { opacity: 1; }
+  12.3% { opacity: 1; }
+  14.3% { opacity: 0; }
+  100%  { opacity: 0; }
+}
+
+@keyframes heroSlide {
+  0%    { transform: scale(1.08) translate(0%, 0%); }
+  14.3% { transform: scale(1.16) translate(-1.5%, -1%); }
+  100%  { transform: scale(1.16) translate(-1.5%, -1%); }
+}
+
+.hero-slide-img {
+  animation: heroFade 28s infinite, heroSlide 28s infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-img {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .hero-slide-img:first-child {
+    opacity: 1 !important;
+  }
+}
+
+/* ---- Polaroid sway + flip ---- */
+@keyframes sway {
+  0%, 100% { transform: rotate(var(--tilt, -4deg)); }
+  50%      { transform: rotate(calc(var(--tilt, -4deg) * -0.6)); }
+}
+
+.polaroid-card {
+  animation: sway 6s ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(.4,.2,.2,1);
+}
+
+.polaroid-card.flipped {
+  transform: rotateY(180deg);
+  animation: none;
+}
+
+.face-backface {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-card { animation: none !important; }
+}
+
+/* thin scrollbar for the message side of each card */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #A8895F transparent;
+}
+.scroll-thin::-webkit-scrollbar { width: 5px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #A8895F; border-radius: 3px; }
+
+@keyframes hintFade {
+  0%   { opacity: 0; transform: translateX(6px); }
+  12%  { opacity: 1; transform: translateX(0); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+.voice-hint {
+  animation: hintFade 6s ease forwards;
+  animation-delay: 1s;
+}
